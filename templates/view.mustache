@@ -1,0 +1,151 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_certledger/view
+
+    Page of the activity.
+
+    Example context (json):
+    {
+        "missing": false,
+        "name": "Fire safety",
+        "description": "Knows how to use an extinguisher.",
+        "own": {
+            "credential": {
+                "status": {
+                    "label": "Valid",
+                    "class": "bg-success text-white"
+                },
+                "issued": "22 December 2026",
+                "expires": "22 December 2027",
+                "documenturl": "#",
+                "verifyurl": "#"
+            },
+            "renewal": "You can renew this credential from 22 November 2027.",
+            "hascourses": true,
+            "courses": [
+                {
+                    "name": "Extinguishers",
+                    "url": "#",
+                    "completed": true
+                }
+            ],
+            "myurl": "#"
+        },
+        "report": {
+            "groups": "",
+            "hasrows": true,
+            "rows": [
+                {
+                    "person": "Ada Lovelace",
+                    "credential": {
+                        "status": {
+                            "label": "Valid",
+                            "class": "bg-success text-white"
+                        },
+                        "issued": "22 December 2026",
+                        "expires": "22 December 2027"
+                    }
+                }
+            ],
+            "paging": ""
+        }
+    }
+}}
+{{#missing}}
+<div class="alert alert-warning">{{#str}} templatemissing, mod_certledger {{/str}}</div>
+{{/missing}}
+{{^missing}}
+<h3 class="h4" id="certledgeractivity-title">{{name}}</h3>
+{{#description}}<p>{{description}}</p>{{/description}}
+{{#own}}
+<section class="card mb-4" id="certledgeractivity-own" aria-labelledby="certledgeractivity-title">
+    <div class="card-body">
+        {{#credential}}
+        <p><span class="badge {{status.class}}">{{status.label}}</span></p>
+        {{#issued}}
+        <dl class="row">
+            <dt class="col-sm-4">{{#str}} issued, mod_certledger {{/str}}</dt>
+            <dd class="col-sm-8">{{issued}}</dd>
+            <dt class="col-sm-4">{{#str}} expires, mod_certledger {{/str}}</dt>
+            <dd class="col-sm-8">{{expires}}</dd>
+        </dl>
+        {{/issued}}
+        {{#renewal}}<p>{{renewal}}</p>{{/renewal}}
+        {{#documenturl}}
+        <a class="btn btn-primary" href="{{documenturl}}">{{#str}} downloadpdf, mod_certledger {{/str}}</a>
+        {{/documenturl}}
+        {{#verifyurl}}
+        <a class="btn btn-secondary" href="{{verifyurl}}">{{#str}} check, mod_certledger {{/str}}</a>
+        {{/verifyurl}}
+        <a class="btn btn-secondary" href="{{myurl}}">{{#str}} mycredentials, mod_certledger {{/str}}</a>
+        {{/credential}}
+        {{^credential}}
+        <p>{{#str}} nocredential, mod_certledger {{/str}}</p>
+        {{/credential}}
+        {{#hascourses}}
+        <h4 class="h5 mt-3">{{#str}} courses, mod_certledger {{/str}}</h4>
+        <ul class="list-unstyled mb-0">
+            {{#courses}}
+            <li>
+                <a href="{{url}}">{{name}}</a>
+                {{#completed}}<span class="badge bg-success text-white">{{#str}} completed, core_completion {{/str}}</span>{{/completed}}
+            </li>
+            {{/courses}}
+        </ul>
+        {{/hascourses}}
+    </div>
+</section>
+{{/own}}
+{{#report}}
+<h4 class="h5">{{#str}} report, mod_certledger {{/str}}</h4>
+{{{groups}}}
+{{#hasrows}}
+<div class="table-responsive">
+    <table class="table table-hover align-middle" id="certledgeractivity-report">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} fullname {{/str}}</th>
+                <th scope="col">{{#str}} status {{/str}}</th>
+                <th scope="col">{{#str}} issued, mod_certledger {{/str}}</th>
+                <th scope="col">{{#str}} expires, mod_certledger {{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row">{{person}}</th>
+                {{#credential}}
+                <td><span class="badge {{status.class}}">{{status.label}}</span></td>
+                <td>{{issued}}</td>
+                <td>{{expires}}</td>
+                {{/credential}}
+                {{^credential}}
+                <td colspan="3">{{#str}} none {{/str}}</td>
+                {{/credential}}
+            </tr>
+            {{/rows}}
+        </tbody>
+    </table>
+</div>
+{{{paging}}}
+{{/hasrows}}
+{{^hasrows}}
+<p>{{#str}} nolearners, mod_certledger {{/str}}</p>
+{{/hasrows}}
+{{/report}}
+{{/missing}}
