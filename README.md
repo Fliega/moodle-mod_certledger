@@ -14,7 +14,7 @@ The activity does not issue credentials and stores nothing about people. CertLed
 ## Requirements
 
 - Moodle 4.5 LTS to 5.3
-- CertLedger (`tool_certledger`) 0.11.0 or later
+- CertLedger (`tool_certledger`) 1.0.0 or later
 
 ## Installation
 
