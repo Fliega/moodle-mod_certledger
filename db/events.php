@@ -27,6 +27,10 @@ defined('MOODLE_INTERNAL') || die();
 
 $observers = [
     [
+        'eventname' => '\core\event\user_enrolment_created',
+        'callback' => '\mod_certledger\observer::user_enrolled',
+    ],
+    [
         'eventname' => '\tool_certledger\event\credential_issued',
         'callback' => '\mod_certledger\observer::credential_changed',
     ],

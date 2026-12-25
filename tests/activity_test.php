@@ -161,6 +161,37 @@ final class activity_test extends \advanced_testcase {
     }
 
     /**
+     * Whoever holds the credential before joining the course, or before the activity is added, completes the activity too.
+     */
+    public function test_completion_of_holders(): void {
+        global $DB;
+        $templateid = $this->generator->create_template();
+        $early = $this->getDataGenerator()->create_and_enrol($this->course);
+        $late = $this->getDataGenerator()->create_user();
+        $other = $this->getDataGenerator()->create_and_enrol($this->course);
+        foreach ([$early, $late] as $holder) {
+            $this->generator->create_credential(['templateid' => $templateid, 'userid' => $holder->id]);
+        }
+        $activity = $this->create_activity([
+            'templateid' => $templateid,
+            'completion' => COMPLETION_TRACKING_AUTOMATIC,
+            'completioncredential' => 1,
+        ]);
+        $cm = get_fast_modinfo($this->course)->get_cm($activity->cmid);
+        $state = fn(\stdClass $user): int =>
+            (int) (new \completion_info($this->course))->get_data($cm, false, $user->id)->completionstate;
+
+        $this->getDataGenerator()->enrol_user($late->id, $this->course->id);
+        $this->assertSame(COMPLETION_COMPLETE, $state($late));
+
+        $record = $DB->get_record('certledger', ['id' => $activity->id], '*', MUST_EXIST);
+        $this->assertSame(COMPLETION_INCOMPLETE, $state($early));
+        local\completion::update_activity($record, (int) $early->id);
+        local\completion::update_activity($record, (int) $other->id);
+        $this->assertSame([COMPLETION_COMPLETE, COMPLETION_INCOMPLETE], [$state($early), $state($other)]);
+    }
+
+    /**
      * Learners see their own credential, teachers those of their learners.
      */
     public function test_view(): void {

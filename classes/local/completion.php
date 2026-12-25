@@ -48,6 +48,31 @@ class completion {
     }
 
     /**
+     * Checks the activities of a course for a person who may have got the credential before joining it.
+     *
+     * @param int $courseid
+     * @param int $userid
+     */
+    public static function update_course(int $courseid, int $userid): void {
+        global $DB;
+        foreach ($DB->get_records('certledger', ['course' => $courseid, 'completioncredential' => 1], 'id') as $activity) {
+            self::update_activity($activity, $userid);
+        }
+    }
+
+    /**
+     * Checks one activity for a person who may have got the credential before the activity was added.
+     *
+     * @param \stdClass $activity Record of the activity
+     * @param int $userid
+     */
+    public static function update_activity(\stdClass $activity, int $userid): void {
+        if ($activity->completioncredential && api::is_certified((int) $activity->templateid, $userid)) {
+            self::check((int) $activity->id, (int) $activity->course, $userid);
+        }
+    }
+
+    /**
      * Takes back completions of people whose credential has expired. Nothing else tells when that happens.
      *
      * @return int Number of completions that were checked again

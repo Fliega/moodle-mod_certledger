@@ -60,6 +60,9 @@ Under *Completion conditions*, *Learner must hold a valid credential* makes the 
 - at once when the credential is issued,
 - as long as it is valid or in its grace period.
 
+Learners who hold the credential already complete the activity when they are enrolled. If the activity is added after
+that, they complete it when they open it.
+
 It is incomplete again at once after a revocation, and within a day after the expiry (task *Take back completion when
 credentials have expired*).
 
