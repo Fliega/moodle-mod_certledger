@@ -19,7 +19,7 @@ declare(strict_types=1);
 namespace mod_certledger;
 
 /**
- * Reacts to changes of credentials.
+ * Reacts to changes of credentials and to enrolments.
  *
  * @package    mod_certledger
  * @copyright  2026 Fliega {@link https://github.com/Fliega}
@@ -36,5 +36,14 @@ class observer {
         if ($event->relateduserid) {
             local\completion::update((int) $event->other['templateid'], (int) $event->relateduserid);
         }
+    }
+
+    /**
+     * Checks completion for somebody who may hold the credential already.
+     *
+     * @param \core\event\user_enrolment_created $event
+     */
+    public static function user_enrolled(\core\event\user_enrolment_created $event): void {
+        local\completion::update_course((int) $event->courseid, (int) $event->relateduserid);
     }
 }

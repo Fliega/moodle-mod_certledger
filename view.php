@@ -40,6 +40,7 @@ $event->add_record_snapshot('course', $course);
 $event->add_record_snapshot('certledger', $activity);
 $event->trigger();
 (new completion_info($course))->set_module_viewed($cm);
+\mod_certledger\local\completion::update_activity($activity, (int) $USER->id);
 
 $PAGE->set_url('/mod/certledger/view.php', ['id' => $cm->id, 'page' => $page]);
 $PAGE->set_title(format_string($course->shortname) . ': ' . format_string($activity->name));
