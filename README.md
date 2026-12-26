@@ -37,8 +37,23 @@ credential. It does not issue credentials and stores nothing about people. CertL
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.0 (stable) |
+| Release | 1.0.2 (stable) |
 | Dependencies | [CertLedger](https://github.com/Fliega/moodle-tool_certledger) (`tool_certledger`) 1.0.0 or later |
+
+## Quality
+
+Version 1.0.2, 26 December 2026:
+
+| What | How much |
+| --- | --- |
+| Unit tests | 5 tests with 30 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL and MariaDB) |
+| Browser tests | 1 scenario with 24 steps in Chrome, Moodle 5.3 |
+| Load | Course with 300 learners in six separate groups, 200 with the credential |
+| Backup | Backup and restore of this course twice in a row, with and without users |
+| Pages | Page of the learner and report at 390, 768, 1366 and 1920 pixels, light and dark |
+
+Not tested: the Moodle App and other browsers than Chrome. These figures do not replace a trial on your own site. The
+[test plan](docs/TEST_PLAN.md) has all cases, the test data and the measured times.
 
 ## Installation
 
