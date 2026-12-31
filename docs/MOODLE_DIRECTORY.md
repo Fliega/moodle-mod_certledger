@@ -10,45 +10,22 @@ Open a course section only for learners with a valid certificate. A Moodle activ
 
 ## Description
 
-No valid safety certificate, no place in the laboratory. The rule is simple. Keeping it is not, if a teacher has to compare a list of 90 names with certificates that run out on 90 different days.
+`Activity` `mod/certledger`
 
-This activity does the comparing. You add it to a Moodle course and choose which certificate counts. Learners see in the course whether they have it, teachers see who does, and other sections can depend on it.
+No valid safety certificate, no place in the laboratory. This activity shows learners their certificate in the course and can open or close parts of it. **tool_certledger** (CertLedger) is required and has to be installed first, because it issues the certificates.
 
-**The laboratory course, set up once**
+**Highlights**
 
-1. Add the activity Credential to the course and choose the template "Laboratory safety".
-2. In its completion conditions, tick "Learner must hold a valid credential".
-3. In the section Laboratory, open Restrict access and require that this activity is complete.
+- **Key to a section**: the laboratory opens while the certificate is valid and closes when it runs out
+- **For learners**: date, expiry, the PDF file, the public check and how to renew
+- **Nothing yet?**: the courses that lead to the certificate, with those already done
+- **For teachers**: a list of the learners with valid, expired or missing certificates
+- **Completion**: the activity counts as done as long as the certificate is valid
+- **Up to date**: a new or revoked certificate changes the course at once
+- **Separate groups**: tutors see only their own learners
+- **Works with**: tool_certledger creates the templates, issues the certificates and sends the reminders. It also runs without this activity
 
-Now take a learner whose certificate runs out on 31 July, with 14 days of grace. The section stays open until 14 August. In the night after that, the activity is no longer complete, and the section closes. Once a new certificate is issued, it opens again at once. If you revoke one, it closes at once too.
-
-**What does a learner see who has no certificate?**
-
-The names of the courses that lead to it. Those who have it find the date, the PDF file, the link for the public check and how to renew it.
-
-**And the teacher?**
-
-A list of the learners in the course, with those who hold a valid one. With separate groups, tutors see only their own groups. The list has no links to the PDF files; these are for the holder.
-
-**It is one half of a pair**
-
-The certificates come from CertLedger, the admin tool tool_certledger. That plugin is required: it issues, stores and checks them, and a manager creates the templates there. This activity only shows the result. So install tool_certledger first, then this one. CertLedger itself also runs without the activity, if you do not need certificates as a key to a course.
-
-After the installation there is nothing to set for the site. An editing teacher can add the activity as soon as there is a template. Make sure that cron runs, because expired certificates are noticed by a task each night.
-
-**Two things that cause questions**
-
-A learner has the certificate, but the section is closed. This happens if you add the activity after people have joined the course. They have to open it once. For everybody who joins later, it works by itself.
-
-The other one is a circle. If completing this course is what earns the certificate, the completion of the course must not wait for this activity. Each would wait for the other.
-
-**Good to know before you rely on it**
-
-The activity has no grade. If you restore the course on another Moodle site, choose a template there again. In the Moodle app it opens in the browser. I have tried it with 300 learners in six separate groups, in Chrome only and not in the app.
-
-**Does it store anything about learners?**
-
-No. Names, files and dates are in CertLedger, which also answers requests to export or delete them. Whether the activity is complete is recorded by Moodle, as for any activity. Nothing is sent to other servers.
+*Limits: Has no grade. In the Moodle app it opens in the browser. So far tried in Chrome only.*
 
 ## Pictures
 
