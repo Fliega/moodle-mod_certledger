@@ -10,7 +10,7 @@ Open a course section only for learners with a valid certificate. A Moodle activ
 
 ## Description
 
-`Activity` `mod/certledger`
+`Activity [mod/certledger]`
 
 No valid safety certificate, no place in the laboratory. This activity shows learners their certificate in the course and can open or close parts of it. **tool_certledger** (CertLedger) is required and has to be installed first, because it issues the certificates.
 
