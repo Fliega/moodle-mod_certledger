@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,62 +6,61 @@ Credential activity for CertLedger
 
 ## Short summary
 
-Certificate activity for Moodle 4.5 to 5.3: learners see their CertLedger credential in the course, teachers see who holds a valid one, and activity completion can restrict access to other content. Requires tool_certledger.
+Open a course section only for learners with a valid certificate. A Moodle activity that shows the CertLedger credential in the course, with expiry date, activity completion and a list for teachers. Requires tool_certledger. Moodle 4.5 to 5.3.
 
 ## Description
 
-### The certificate belongs in the course
+No valid safety certificate, no place in the laboratory. The rule is simple. Keeping it is not, if a teacher has to compare a list of 90 names with certificates that run out on 90 different days.
 
-A laboratory course may only be opened to students with a valid safety certificate. The certificate exists, but it is stored elsewhere on the site. Teachers compare lists by hand, and students write to ask where to find their PDF file.
+This activity does the comparing. You add it to a Moodle course and choose which certificate counts. Learners see in the course whether they have it, teachers see who does, and other sections can depend on it.
 
-This activity brings the credential into the course. You add it like any other activity and choose a credential template. It then shows each person their own status, and Moodle can use this status as a condition for other activities.
+**The laboratory course, set up once**
 
-### What learners find there
+1. Add the activity Credential to the course and choose the template "Laboratory safety".
+2. In its completion conditions, tick "Learner must hold a valid credential".
+3. In the section Laboratory, open Restrict access and require that this activity is complete.
 
-A learner who holds the credential sees until when it is valid, the PDF file, the link to the public check and how to renew it. A learner without it sees the courses that lead to it.
+Now take a learner whose certificate runs out on 31 July, with 14 days of grace. The section stays open until 14 August. In the night after that, the activity is no longer complete, and the section closes. Once a new certificate is issued, it opens again at once. If you revoke one, it closes at once too.
 
-### What teachers find there
+**What does a learner see who has no certificate?**
 
-Teachers see which learners in the course have a valid credential. If the course uses separate groups, teachers without access to all groups see only the learners of their own groups. The links to the PDF file and the public check are shown to the holder only and are missing from the teacher's list.
+The names of the courses that lead to it. Those who have it find the date, the PDF file, the link for the public check and how to renew it.
 
-### A valid credential as an entry condition
+**And the teacher?**
 
-Activity completion has the condition Learner must hold a valid credential. It is met as soon as the credential is issued, and it stays met while the credential is valid or in its grace period. After a revocation, the activity is incomplete at once. After the expiry, this takes up to a day.
+A list of the learners in the course, with those who hold a valid one. With separate groups, tutors see only their own groups. The list has no links to the PDF files; these are for the holder.
 
-With Restrict access, a section or another activity can depend on this completion. Some uses:
+**It is one half of a pair**
 
-- A practical course that needs a current safety instruction
-- An advanced module for people who have passed the basic one elsewhere on the site
-- A yearly refresher that has to be renewed before work continues
+The certificates come from CertLedger, the admin tool tool_certledger. That plugin is required: it issues, stores and checks them, and a manager creates the templates there. This activity only shows the result. So install tool_certledger first, then this one. CertLedger itself also runs without the activity, if you do not need certificates as a key to a course.
 
-### Suite
+After the installation there is nothing to set for the site. An editing teacher can add the activity as soon as there is a template. Make sure that cron runs, because expired certificates are noticed by a task each night.
 
-- `tool_certledger`: the admin tool CertLedger, which issues, stores and verifies the credentials. Mandatory, install it first.
-- `mod_certledger`: this activity. Optional, CertLedger also works without it.
+**Two things that cause questions**
 
-### Adding it to a course
+A learner has the certificate, but the section is closed. This happens if you add the activity after people have joined the course. They have to open it once. For everybody who joins later, it works by itself.
 
-1. Install CertLedger, then this plugin, and complete the upgrade. There are no site settings for the activity.
-2. As a manager, create a template under Site administration > Plugins > Admin tools > Credential ledger > Credential templates.
-3. In the course, turn editing on, add the activity Credential and choose the template.
-4. Under Completion conditions, select Learner must hold a valid credential.
-5. Open the settings of the content you want to protect and add a condition for this activity under Restrict access.
+The other one is a circle. If completing this course is what earns the certificate, the completion of the course must not wait for this activity. Each would wait for the other.
 
-### Permissions
+**Good to know before you rely on it**
 
-By default, editing teachers and managers can add the activity. Non-editing teachers, editing teachers and managers see the list of learners. Students can open the activity and see their own credential. Templates are created by managers, so a teacher needs an existing template to choose from.
+The activity has no grade. If you restore the course on another Moodle site, choose a template there again. In the Moodle app it opens in the browser. I have tried it with 300 learners in six separate groups, in Chrome only and not in the app.
 
-### Privacy
+**Does it store anything about learners?**
 
-The activity stores no personal data and says so through the Moodle Privacy API. Names, PDF files and dates belong to CertLedger, which handles export and deletion for GDPR requests. The completion state is kept by Moodle. This plugin sends nothing to other servers and has no web services.
+No. Names, files and dates are in CertLedger, which also answers requests to export or delete them. Whether the activity is complete is recorded by Moodle, as for any activity. Nothing is sent to other servers.
 
-### Limits
+## Pictures
 
-- The activity shows credentials. It does not issue them and has no grade.
-- If a credential is issued for completing a course, do not make the completion of that same course depend on this activity. Each would wait for the other.
-- Cron has to run, because a daily task takes back the completion after a credential has expired.
-- After a restore on another Moodle site, a teacher has to choose a template again.
-- The Moodle App opens the activity in the browser.
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
+
+1. Credential activity. A course section named Laboratory is closed while the learner has no credential, open while the credential is valid or in its grace period, and closed again after it has expired.
+2. A chemistry course as a learner without a certificate sees it. The activity "Laboratory safety certificate" is still to do, and the section Laboratory is locked until it is complete.
+3. The activity opened by a learner who does not have the certificate yet. It lists the two courses that lead to it, one of them is already completed.
+4. The same activity for a learner with a valid certificate: date of issue, expiry date, buttons for the PDF file and the public check, and the requirement marked as done.
+5. The same course for a learner with a valid certificate. The activity is marked as done, and the section Laboratory shows its three experiments.
+6. The teacher's list of learners with the status of their certificates: valid, in grace period, expired, revoked or none, each with the date of issue and the expiry date.
+7. The completion conditions in the settings of the activity. The option "Learner must hold a valid credential" is ticked.
 
 ## Tags
 
