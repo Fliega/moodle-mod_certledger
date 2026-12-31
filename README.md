@@ -1,122 +1,82 @@
-# Credential activity for Moodle
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg"><img src="docs/images/hero-light.svg" width="100%" alt="Credential activity. A course section named Laboratory is closed while the learner has no credential, open while the credential is valid or in its grace period, and closed again after it has expired."></picture>
 
-An activity module that shows learners their credential from
-[CertLedger](https://github.com/Fliega/moodle-tool_certledger) inside a course and lets other activities depend on it.
+<p align="center">
+<a href="https://github.com/Fliega/moodle-mod_certledger/releases"><img src="docs/images/button-download.svg" width="124" alt="Download"></a>
+<a href="https://github.com/Fliega/moodle-tool_certledger"><img src="docs/images/button-ledger.svg" width="128" alt="CertLedger"></a>
+</p>
 
-[![CI](https://github.com/Fliega/moodle-mod_certledger/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Fliega/moodle-mod_certledger/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Fliega/moodle-mod_certledger?include_prereleases&label=release)](https://github.com/Fliega/moodle-mod_certledger/releases)
-![Moodle 4.5 to 5.3](https://img.shields.io/badge/Moodle-4.5%20to%205.3-f98012)
-[![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+Nobody should book a laboratory bench with a safety certificate that ran out in July. Add the activity *Credential* to the
+course, and the section behind it follows the certificate of each learner.
 
-[Features](#features) · [Compatibility](#compatibility) · [Installation](#installation) · [Changelog](CHANGELOG.md) ·
-[Support](SUPPORT.md)
+> [!NOTE]
+> This is the small half of a pair. [CertLedger](https://github.com/Fliega/moodle-tool_certledger) issues, stores and checks the credentials; this activity shows them in a
+> course. It does nothing without CertLedger.
 
-## Overview
+**Setting up the course in the picture**
 
-CertLedger issues and verifies credentials for the whole site. This companion activity brings a credential into the
-course to which it belongs: learners see its status, and teachers see which of their learners hold it.
+1. Add the activity *Credential* and choose the template, for example "Laboratory safety".
+2. Under *Completion conditions*, tick *Learner must hold a valid credential*.
+3. In the section *Laboratory*, add a restriction: the activity *Credential* must be complete.
 
-The activity uses the completion and access conditions of Moodle, so a section or another activity can require a valid
-credential. It does not issue credentials and stores nothing about people. CertLedger does both.
+| Who opens it | Sees |
+|---|---|
+| Learner with the credential | until when it is valid, the PDF file, the public check, and how to renew it |
+| Learner without it | which courses lead to it |
+| Teacher | who of their learners has it, only their own groups if groups are separate |
 
-## Features
+<details>
+<summary><b>Why does it not open for somebody who already has the credential?</b></summary>
 
-- Learners see whether they have the credential, until when it is valid, the PDF file, the public check and how to renew
-  it
-- Learners without the credential see the courses that lead to it
-- Teachers see which of their learners have a valid credential; the list respects groups
-- Completion condition that is met while the learner holds a valid credential
-- With *Restrict access*, a section or another activity can require the credential
+<br>
 
-## Compatibility
+If you add the activity after the learner has joined the course, it becomes complete when the learner opens it. In all other cases
+this happens by itself, at the enrolment or when the credential is issued.
 
-| | |
-| --- | --- |
-| Component | `mod_certledger` |
-| Install path | `mod/certledger` |
-| Moodle | 4.5 LTS to 5.3 LTS |
-| PHP | 8.1 or later, as required by the Moodle release |
-| Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.2 (stable) |
-| Dependencies | [CertLedger](https://github.com/Fliega/moodle-tool_certledger) (`tool_certledger`) 1.0.0 or later |
+</details>
+
+<details>
+<summary><b>One combination that cannot work</b>: a credential for the course that needs the credential</summary>
+
+<br>
+
+If CertLedger issues the credential for completing this course, the completion of the course must not depend on this activity.
+Each would wait for the other.
+
+</details>
+
+<details>
+<summary><b>Moving the course</b>: another site needs another template</summary>
+
+<br>
+
+A copy on the same site keeps its template. After a restore on another site, a teacher chooses one there. The activity stores
+nothing about people. It is not graded, and the Moodle App opens it in the browser.
+
+</details>
+
+**Install** [CertLedger](https://github.com/Fliega/moodle-tool_certledger/releases) first, then the [ZIP](https://github.com/Fliega/moodle-mod_certledger/releases) of this activity, on Moodle 4.5 to 5.3. There are no
+site settings.
 
 ## Quality
 
-Version 1.0.2, 26 December 2026:
+<details>
+<summary>Tried in a course with 300 learners in six separate groups. Not tried in the Moodle App or outside of Chrome.</summary>
 
-| What | How much |
-| --- | --- |
-| Unit tests | 5 tests with 30 checks on Moodle 5.3 (PostgreSQL and MariaDB) and Moodle 4.5 (PostgreSQL and MariaDB) |
+<br>
+
+| What | How much (version 1.0.2) |
+|---|---|
+| Unit tests | 5 tests with 30 checks, Moodle 4.5 and 5.3, each on PostgreSQL and MariaDB |
 | Browser tests | 1 scenario with 24 steps in Chrome, Moodle 5.3 |
-| Load | Course with 300 learners in six separate groups, 200 with the credential |
-| Backup | Backup and restore of this course twice in a row, with and without users |
-| Pages | Page of the learner and report at 390, 768, 1366 and 1920 pixels, light and dark |
+| Load | 300 learners in six separate groups, 200 with the credential |
+| Backup | the same course twice in a row, with and without users |
+| Appearance | both pages from 390 to 1920 pixels wide, light and dark |
 
-Not tested: the Moodle App and other browsers than Chrome. These figures do not replace a trial on your own site. The
-[test plan](docs/TEST_PLAN.md) has all cases, the test data and the measured times.
+It is a small plugin with few tests of its own; most of the logic is tested in CertLedger. The [test plan](docs/TEST_PLAN.md) has
+all cases for a trial on your own site.
 
-## Installation
+</details>
 
-1. Install [CertLedger](https://github.com/Fliega/moodle-tool_certledger) first.
-2. Download the ZIP file from the [releases page](https://github.com/Fliega/moodle-mod_certledger/releases) and upload
-   it under *Site administration > Plugins > Install plugins*. Alternatively, copy the plugin to `mod/certledger`
-   (`public/mod/certledger` in Moodle 5.1 and later).
-3. Open *Site administration > Notifications* and complete the installation.
+---
 
-The plugin has no site settings.
-
-## Usage
-
-Add the activity *Credential* to a course and choose a credential template. Site administrators and managers create
-templates under *Credential ledger* in the site administration.
-
-Under *Completion conditions*, *Learner must hold a valid credential* makes the activity complete
-
-- at once when the credential is issued,
-- as long as it is valid or in its grace period.
-
-Learners who hold the credential already complete the activity when they are enrolled. If the activity is added after
-that, they complete it when they open it.
-
-It is incomplete again at once after a revocation, and within a day after the expiry (task *Take back completion when
-credentials have expired*).
-
-> **Note:** If a credential is issued for completing a course, the completion of that course must not depend on this
-> activity: each would wait for the other.
-
-## Capabilities
-
-| Capability | Default roles | Purpose |
-| --- | --- | --- |
-| `mod/certledger:addinstance` | Editing teacher, manager | Add the activity |
-| `mod/certledger:view` | Guest, student, teachers, manager | Open the activity |
-| `mod/certledger:viewreport` | Teacher, editing teacher, manager | See the credentials of learners in the course |
-
-## Security and privacy
-
-- The activity stores no personal data. Credentials are stored, exported and erased by CertLedger.
-- With separate groups, teachers without access to all groups see only learners of their own groups.
-- The links to the PDF file and the public check are shown only to the holder, not in the list for teachers.
-- The plugin has no web services.
-
-## Backup and restore
-
-A copy on the same site keeps its template. After a restore on another site, a teacher has to choose a template there.
-
-## Known limitations
-
-- The Moodle App opens the activity in the browser.
-- The activity is not graded.
-
-## Support and contributing
-
-- Questions, bug reports and feature requests: [SUPPORT.md](SUPPORT.md)
-- Security problems: [SECURITY.md](SECURITY.md)
-- Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Version history: [CHANGELOG.md](CHANGELOG.md)
-- Notes on upgrades for administrators and developers: [UPGRADING.md](UPGRADING.md)
-
-## License
-
-Copyright 2026 [Fliega](https://github.com/Fliega). Licensed under the [GNU General Public License v3 or
-later](LICENSE). Provided without warranty; use at your own risk.
+[Reference](docs/reference.md) | [Changes](CHANGELOG.md) | [Help](SUPPORT.md) | [Security](SECURITY.md) | GPL v3 or later, by [Fliega](http://fliega.com), no warranty
