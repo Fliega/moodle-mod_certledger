@@ -102,7 +102,7 @@
         <ul class="list-unstyled mb-0">
             {{#courses}}
             <li>
-                <a href="{{url}}">{{name}}</a>
+                {{#url}}<a href="{{url}}">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}
                 {{#completed}}<span class="badge bg-success text-white">{{#str}} completed, core_completion {{/str}}</span>{{/completed}}
             </li>
             {{/courses}}

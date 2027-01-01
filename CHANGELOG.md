@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Learners no longer read the names of hidden courses in the list of courses for a credential, and there is no link to them.
+- CertLedger 1.0.5 or newer is needed.
+
 ## 1.0.2
 
 - Learners who got the credential before they joined the course, or before the activity was added, now complete the activity: at the
