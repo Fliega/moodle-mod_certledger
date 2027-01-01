@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Every template and stylesheet names its copyright holder and licence, as Moodle asks for. Nothing changes in use.
+
 ## 1.0.3
 
 - Learners no longer read the names of hidden courses in the list of courses for a credential, and there is no link to them.

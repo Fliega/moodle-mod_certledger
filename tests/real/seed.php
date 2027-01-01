@@ -18,7 +18,7 @@
  * Creates the data for the test plan on a test site: a course with groups, a template, activities and credentials.
  *
  * @package    mod_certledger
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
