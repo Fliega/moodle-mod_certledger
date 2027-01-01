@@ -69,6 +69,12 @@ The script reports 200 credentials and 199 completed activities.
   `activity_test::test_groups`)
 - [ ] TP-25 Archive the template in CertLedger, then edit the activity. The template is still chosen.
 - [ ] TP-26 As `cr0002`, open the address of the form for editing. Refused.
+- [ ] TP-27 Put `crnogroup` and `cr0002` into a new group with *Group membership can be used in activities* (participation) switched
+  off. `crnogroup` still sees nobody. (Auto: `people.feature`, `access_test::test_messaging_group`)
+- [ ] TP-28 Use a template that needs two courses, one of them hidden. A learner without the credential sees the name and link of the
+  open course, and for the other one only that there is a course they cannot see. (Auto: `access_test::test_hidden_course`)
+- [ ] TP-29 Limit the activity to a grouping. `crtutor` sees only learners in groups of this grouping, even as a member of others.
+  (Auto: `access_test::test_grouping`)
 
 ## Completion
 
@@ -81,6 +87,12 @@ The script reports 200 credentials and 199 completed activities.
 - [ ] TP-34 On a test system, move the clock forward by 366 days and run the task *Take back completion when credentials have
   expired*. The activity is incomplete for all who did not renew. Run it again: nothing changes.
 - [ ] TP-35 The same with a template with 30 days of grace. The activity stays done until the grace period is over.
+- [ ] TP-36 Revoke the credential of `cr0002` and issue a new one. The activity is done again at once. (Auto:
+  `lifecycle_test::test_reissue`)
+- [ ] TP-37 A learner renews before the expiry. On the day the old credential expires, the activity stays done. (Auto:
+  `lifecycle_test::test_reissue`)
+- [ ] TP-38 Erase the data of a holder in CertLedger and run the task of TP-34. The activity is incomplete. (Auto:
+  `lifecycle_test::test_erased`)
 
 ## Backup, copy, reset
 

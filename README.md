@@ -64,15 +64,15 @@ site settings.
 
 <br>
 
-| What | How much (version 1.0.2) |
+| What | How much (version 1.0.3; the rows marked * were measured with 1.0.2) |
 |---|---|
-| Unit tests | 5 tests with 30 checks, Moodle 4.5 and 5.3, each on PostgreSQL and MariaDB |
-| Browser tests | 1 scenario with 24 steps in Chrome, Moodle 5.3 |
-| Load | 300 learners in six separate groups, 200 with the credential |
-| Backup | the same course twice in a row, with and without users |
-| Appearance | both pages from 390 to 1920 pixels wide, light and dark |
+| Unit tests | 20 tests with 92 checks, Moodle 4.5 and 5.3, each on PostgreSQL and MariaDB |
+| Browser tests | 4 scenarios with 65 steps in Chrome, Moodle 4.5 and 5.3 |
+| Load * | 300 learners in six separate groups, 200 with the credential |
+| Backup * | the same course twice in a row, with and without users |
+| Appearance * | both pages from 390 to 1920 pixels wide, light and dark |
 
-It is a small plugin with few tests of its own; most of the logic is tested in CertLedger. The [test plan](docs/TEST_PLAN.md) has
+It is a small plugin; most of the logic is tested in CertLedger. The [test plan](docs/TEST_PLAN.md) has
 all cases for a trial on your own site.
 
 </details>

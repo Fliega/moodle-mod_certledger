@@ -9,8 +9,8 @@
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL and MariaDB (tested) |
-| Release | 1.0.2 (stable) |
-| Dependencies | [CertLedger](https://github.com/Fliega/moodle-tool_certledger) (`tool_certledger`) 1.0.0 or later |
+| Release | 1.0.3 (stable) |
+| Dependencies | [CertLedger](https://github.com/Fliega/moodle-tool_certledger) (`tool_certledger`) 1.0.5 or later |
 
 ## Installation
 

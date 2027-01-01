@@ -25,7 +25,7 @@ use tool_certledger\api;
  * The page of the activity: the own credential for learners, the credentials of all learners for staff.
  *
  * @package    mod_certledger
- * @copyright  2026 Fliega {@link https://github.com/Fliega}
+ * @copyright  2026 Fliega {@link http://fliega.com}
  * @author     Fliega
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -85,7 +85,9 @@ class view_page implements \core\output\renderable, \core\output\templatable {
         $userid = (int) $USER->id;
         $credential = self::credential($templateid, $userid);
         $courses = array_map(fn(array $course): array => $course + [
-            'url' => (new \moodle_url('/course/view.php', ['id' => $course['id']]))->out(false),
+            // Older versions of the ledger do not say whether the person may see the course.
+            'url' => ($course['available'] ?? true)
+                ? (new \moodle_url('/course/view.php', ['id' => $course['id']]))->out(false) : null,
         ], api::courses($templateid, $userid));
         return [
             'credential' => $credential,
